@@ -1,0 +1,169 @@
+/* Global Variables */
+:root {
+  --clr-primary-100: hsl(0, 78%, 62%);
+  --clr-primary-200: hsl(180, 62%, 55%);
+  --clr-primary-300: hsl(34, 97%, 64%);
+  --clr-primary-400: hsl(212, 86%, 64%);
+
+  --clr-neutral-500: hsl(234, 12%, 34%);
+  --clr-neutral-400: hsl(212, 6%, 44%);
+  --clr-neutral-100: hsl(0, 0%, 100%);
+
+  --fs-400: 0.9375rem;
+
+  --ff-default: "Poppins", sans-serif;
+
+  --fw-light: 200;
+  --fw-regular: 400;
+  --fw-bold: 600;
+}
+
+/* CSS Reset */
+*::before,
+*::after,
+* {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  font: inherit;
+}
+
+ul[class],
+ol[class] {
+  list-style: none;
+}
+
+img,
+svg {
+  display: block;
+  width: 100%;
+}
+
+/* Custom CSS */
+
+body {
+  font-family: var(--ff-default);
+  height: 100vh;
+}
+
+main {
+  color: var(--clr-neutral-400);
+  padding: 4rem 2rem;
+}
+.intro {
+  text-align: center;
+  margin-block-end: 4rem;
+}
+
+.intro__main-text {
+  font-weight: var(--fw-light);
+  font-size: 1.5rem;
+}
+
+.intro__sub-text {
+  color: var(--clr-neutral-500);
+  font-weight: var(--fw-bold);
+  font-size: 1.5rem;
+  margin-block-end: 1rem;
+}
+
+.intro__content {
+  width: 32ch;
+  margin-inline: auto;
+}
+
+.cards {
+  display: flex;
+  flex-direction: column;
+}
+
+.card {
+  border-top: 4px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  border-radius: 0.3rem;
+  padding: 2rem;
+  gap: 0.5rem;
+  /* box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px; */
+  box-shadow: var(--clr-primary-400) 0px 4px 16px -10px;
+  margin-block-end: 2rem;
+}
+
+.card__feature {
+  color: var(--clr-neutral-500);
+  font-size: 1.2rem;
+  font-weight: var(--fw-bold);
+}
+
+.card__description {
+  /* width: 30ch; */
+  font-size: 0.8rem;
+}
+
+.card__img {
+  width: 4rem;
+  align-self: flex-end;
+  padding-block: 1rem;
+}
+
+.card[data-feature="supervisor"] {
+  --border-color: var(--clr-primary-200);
+}
+
+.card[data-feature="team-builder"] {
+  --border-color: var(--clr-primary-100);
+}
+
+.card[data-feature="karma"] {
+  --border-color: var(--clr-primary-300);
+}
+
+.card[data-feature="calculator"] {
+  --border-color: var(--clr-primary-400);
+}
+
+@media (min-width: 50rem) {
+  .intro__main-text {
+    font-size: 2rem;
+  }
+
+  .intro__sub-text {
+    font-size: 2rem;
+  }
+
+  .intro__content {
+    width: 52ch;
+  }
+
+  .cards {
+    --card-gap: 2rem;
+    --card-width: 23rem;
+    --card-height: 15rem;
+
+    /* border: 1px solid red; */
+    flex-direction: row;
+    gap: var(--card-gap);
+    align-items: center;
+    justify-content: center;
+  }
+
+  .center-group {
+    /* border: 1px solid blue; */
+    display: flex;
+    flex-direction: column;
+    gap: var(--card-gap);
+  }
+
+  .cards > * {
+    /* width: var(--card-width);
+    height: var(--card-height); */
+    width: 25%;
+  }
+
+  .card {
+    margin: 0;
+  }
+}
